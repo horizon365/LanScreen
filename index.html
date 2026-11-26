@@ -637,10 +637,14 @@ adb reverse tcp:8081 tcp:8081</pre>
       </div>
       <p class="dl-meta">
         <span class="zh">适用于 macOS 14+ · 当前版本 </span><span class="en">For macOS 14+ · Current version </span>
-        <code>1.2.1</code>
+        <code>1.2.2</code>
         <span class="zh"> · Apple 芯片与 Intel 分开提供安装包</span><span class="en"> · separate builds for Apple silicon and Intel</span>
       </p>
       <p class="dl-hint" style="margin-top:18px">
+        <span class="zh"><strong>1.2.2 更新：</strong>修复「点 Start 多次才出画面」（Start/Stop 竞态）与「睡眠唤醒后要手动重启」（唤醒恢复不可靠）。Start 一次即出画面，睡眠唤醒自动恢复。</span>
+        <span class="en"><strong>What’s new in 1.2.2:</strong> fixes “must click Start several times” (Start/Stop race) and “manual restart after wake” (unreliable wake recovery). One Start click works, and wake recovery is automatic.</span>
+      </p>
+      <p class="dl-hint" style="margin-top:14px">
         <span class="zh"><strong>1.2.1 补丁更新（强烈建议升级）：</strong>修复 v1.2 的三条睡眠/唤醒崩溃——AppKit 主线程断言、CVPixelBuffer 野指针、detached NSWindow 手动 -close 野引用。v1.2 用户必升。</span>
         <span class="en"><strong>1.2.1 patch (upgrade strongly recommended):</strong> fixes three sleep/wake crashes introduced in 1.2 — AppKit main-thread trap, CVPixelBuffer use-after-free, and stale AppKit references when manually -close()ing a detached window. 1.2 users must upgrade.</span>
       </p>

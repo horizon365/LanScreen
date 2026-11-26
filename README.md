@@ -52,8 +52,8 @@ Second screen's browser
 
 | File | Mac |
 | --- | --- |
-| [LanScreen-1.2.1-arm64.dmg](https://github.com/horizon365/LanScreen/releases/latest/download/LanScreen-1.2.1-arm64.dmg) | Apple silicon (M1 / M2 / M3 / M4) |
-| [LanScreen-1.2.1-x86_64.dmg](https://github.com/horizon365/LanScreen/releases/latest/download/LanScreen-1.2.1-x86_64.dmg) | Intel |
+| [LanScreen-1.2.2-arm64.dmg](https://github.com/horizon365/LanScreen/releases/latest/download/LanScreen-1.2.2-arm64.dmg) | Apple silicon (M1 / M2 / M3 / M4) |
+| [LanScreen-1.2.2-x86_64.dmg](https://github.com/horizon365/LanScreen/releases/latest/download/LanScreen-1.2.2-x86_64.dmg) | Intel |
 
 Not sure which to pick? Open the Apple menu → **About This Mac** and look at the **Chip** line: “Apple M…” means Apple silicon, “Intel” means Intel.
 
@@ -62,6 +62,11 @@ The app is ad-hoc signed, not notarized, so macOS blocks it once:
 1. Open the DMG and drag **LanScreen** into **Applications**.
 2. On macOS 14, right-click the app and choose **Open**; on macOS 15 or later, allow it under **System Settings → Privacy & Security → Open Anyway**.
 3. Approve **Screen Recording** when macOS asks.
+
+### What’s new in 1.2.2
+
+- **Start/Stop no longer needs retries.** Stopping the old stream was fire-and-forget, so a new `startCapture()` could race the old `stopCapture()` on ScreenCaptureKit's shared display resources and fail intermittently — you had to click Start several times. 1.2.2 tracks the in-flight pipeline and awaits the old stream's full stop before attaching a new one.
+- **Wake recovery is now reliable.** The old timestamp debounce swallowed the retry when the first post-wake rebuild failed (WindowServer not ready yet). 1.2.2 replaces it with a delayed, coalesced rebuild that retries on failure (capped at 5 attempts).
 
 ### What’s new in 1.2.1 (upgrade strongly recommended)
 
@@ -183,6 +188,11 @@ macOS（LanScreen.app）
 1. 打开 DMG，把 **LanScreen** 拖进「应用程序」。
 2. macOS 14 上右键点图标选「打开」；macOS 15 及以上到「系统设置 → 隐私与安全性」点「仍要打开」。
 3. 按提示授予「屏幕录制」权限。
+
+### 1.2.2 更新
+
+- **Start/Stop 不再需要反复点。** 旧流停止是 fire-and-forget，新的 `startCapture()` 会跟旧的 `stopCapture()` 在 ScreenCaptureKit 共享的 display 资源上并发冲突、间歇性失败——之前要点好几次 Start。1.2.2 追踪 in-flight 管线，并在挂新流前 await 旧流完全停止。
+- **睡眠唤醒恢复更可靠。** 旧的时间戳防抖会在唤醒后第一次重建失败（WindowServer 未就绪）时吞掉重试。1.2.2 换成延迟 + 合并 + 失败重试（上限 5 次）的恢复机制。
 
 ### 1.2.1 更新（强烈建议升级）
 
